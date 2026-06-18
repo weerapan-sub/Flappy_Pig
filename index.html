@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Flappy Pig - เกมหมูบินสุดเกรียน</title>
+  <!-- Google Fonts for playful and modern Thai/English typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app-container">
+    <div id="game-wrapper">
+      <!-- High-fidelity Score Display -->
+      <div id="score-container">
+        <div class="score-box">
+          <span class="score-label">คะแนน</span>
+          <span id="current-score" class="score-val">0</span>
+        </div>
+        <div class="score-box apple-bank-box">
+          <span class="score-label">🍎 สะสม</span>
+          <span id="apple-bank-display" class="score-val apple-val">0</span>
+        </div>
+        <div class="score-box high-score-box">
+          <span class="score-label">สูงสุด</span>
+          <span id="high-score" class="score-val">0</span>
+        </div>
+      </div>
+
+      <!-- Canvas for the Game -->
+      <canvas id="game-canvas"></canvas>
+
+      <!-- Start Screen Overlay -->
+      <div id="start-screen" class="overlay active">
+        <div class="overlay-content">
+          <div class="pig-logo-container">
+            <div class="pig-bounce">🐷</div>
+          </div>
+          <h1 class="game-title">Flappy Pig</h1>
+          <p class="game-subtitle">ช่วยเจ้าหมูอ้วนบินหลบท่อและกินแอปเปิ้ลแสนอร่อย!</p>
+          <div class="btn-group">
+            <button id="start-btn" class="btn btn-primary">เริ่มเกม (Start Game)</button>
+            <button id="shop-btn-start" class="btn btn-shop">🛍️ ร้านค้า (Shop)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Game Over Screen Overlay -->
+      <div id="game-over-screen" class="overlay">
+        <div class="overlay-content">
+          <h2 class="game-over-title">จบเกม (Game Over)</h2>
+          <div class="results-container">
+            <div class="result-row">
+              <span>คะแนนที่ทำได้:</span>
+              <span id="final-score" class="result-highlight">0</span>
+            </div>
+            <div class="result-row">
+              <span>คะแนนสูงสุดเดิม:</span>
+              <span id="best-score" class="result-normal">0</span>
+            </div>
+            <div class="result-row">
+              <span>🍎 แอปเปิ้ลรอบนี้:</span>
+              <span id="round-apples" class="result-apple">0</span>
+            </div>
+          </div>
+          <div class="btn-group">
+            <button id="restart-btn" class="btn btn-secondary">เล่นอีกครั้ง (Restart)</button>
+            <button id="shop-btn-gameover" class="btn btn-shop">🛍️ ร้านค้า (Shop)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shop Screen Overlay -->
+      <div id="shop-screen" class="overlay">
+        <div class="overlay-content shop-content">
+          <h2 class="shop-title">🛍️ ร้านค้าแฟชั่น</h2>
+          <div class="shop-currency">
+            <span class="currency-icon">🍎</span>
+            <span>แอปเปิ้ลสะสม: </span>
+            <span id="shop-apple-count" class="currency-amount">0</span>
+          </div>
+
+          <div class="skin-grid" id="skin-grid">
+            <!-- Skin cards will be populated by JS -->
+          </div>
+
+          <button id="shop-close-btn" class="btn btn-back">กลับ (Close)</button>
+        </div>
+      </div>
+
+      <!-- floating score effect container -->
+      <div id="effect-layer"></div>
+    </div>
+
+    <!-- Gameplay Instructions (visible below/around the game container) -->
+    <div class="instructions-container">
+      <p class="instructions-text">
+        <span class="inst-icon">🎮</span>
+        <strong>วิธีเล่น:</strong> บนคอมพิวเตอร์กด <strong>Spacebar</strong> หรือ <strong>คลิกเมาส์</strong> / บนมือถือ <strong>แตะที่หน้าจอ</strong> เพื่อบินขึ้น
+      </p>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
